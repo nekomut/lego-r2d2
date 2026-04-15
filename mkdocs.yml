@@ -1,0 +1,85 @@
+site_name: lego-r2d2
+site_description: Async Python library for LEGO Boost 75253 (Star Wars Droid Commander) via LWP3/BLE
+site_url: https://github.com/your-username/lego-r2d2
+repo_url: https://github.com/your-username/lego-r2d2
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - content.code.annotate
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+  - attr_list
+  - def_list
+
+plugins:
+  - search
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: false
+            show_root_heading: true
+            show_root_full_path: false
+            heading_level: 3
+            members_order: source
+            show_signature_annotations: true
+            separate_signature: true
+            docstring_style: google
+
+nav:
+  - Home: index.md
+  - Getting Started: getting-started.md
+  - User Guide:
+      - MoveHub: user-guide/movehub.md
+      - Motors: user-guide/motors.md
+      - Sensors: user-guide/sensors.md
+      - LED: user-guide/led.md
+      - Sensor Streaming: user-guide/streaming.md
+      - Reconnection: user-guide/reconnect.md
+  - Droids:
+      - R2-D2: droids/r2d2.md
+  - API Reference:
+      - Hub: reference/hub.md
+      - Devices: reference/devices.md
+      - Protocol: reference/protocol.md
+      - BLE Transport: reference/ble.md
+  - Internals:
+      - Architecture: internals/architecture.md
+      - LWP3 Protocol: internals/lwp3-protocol.md
+  - Contributing: contributing.md
